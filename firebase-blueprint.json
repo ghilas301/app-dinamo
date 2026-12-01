@@ -1,0 +1,491 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil utilisateur individuel d'un associé DINAMO SPORT.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID Firebase Auth de l'utilisateur" },
+        "displayName": { "type": "string", "description": "Nom complet de l'associé" },
+        "email": { "type": "string", "description": "Adresse email Google" },
+        "activeWorkspaceId": { "type": "string", "description": "Identifiant de l'espace DINAMO SPORT actif" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Horodatage serveur (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Horodatage serveur (FieldValue.serverTimestamp())" }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Espace partagé DINAMO SPORT entre les deux associés.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "inviteCode": { "type": "string" },
+        "lastJoinCode": { "type": "string" },
+        "partnerAName": { "type": "string" },
+        "partnerAUid": { "type": "string" },
+        "partnerBName": { "type": "string" },
+        "partnerBUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "memberUids", "inviteCode", "partnerAName", "partnerAUid", "createdAt", "updatedAt"]
+    },
+    "WorkspaceInvite": {
+      "title": "WorkspaceInvite",
+      "description": "Code d'invitation permettant au second associé de rejoindre l'espace.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "workspaceName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "workspaceName", "ownerId", "active", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Paramètres métier configurables (règles stock, bénéfice, wilayas, catégories).",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "stockReservationStatus": { "type": "string" },
+        "stockDeductionStatus": { "type": "string" },
+        "allowNegativeStock": { "type": "boolean" },
+        "deliveredCountsAsPaid": { "type": "boolean" },
+        "returnShippingCostRule": { "type": "string" },
+        "discountScope": { "type": "string" },
+        "wilayas": { "type": "array" },
+        "expenseCategories": { "type": "array" },
+        "nextOrderSeq": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "stockReservationStatus", "stockDeductionStatus", "allowNegativeStock", "deliveredCountsAsPaid", "returnShippingCostRule", "discountScope", "wilayas", "expenseCategories", "nextOrderSeq", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Fiche client avec détection de doublon par téléphone normalisé et adresses multiples.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "normalizedPhone": { "type": "string" },
+        "instagram": { "type": "string" },
+        "wilaya": { "type": "string" },
+        "addresses": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "name", "phone", "normalizedPhone", "wilaya", "addresses", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produit du catalogue administrable DINAMO SPORT.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "reference": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "compositionRule": { "type": "string" },
+        "active": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "reference", "name", "type", "active", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "ProductVariant": {
+      "title": "ProductVariant",
+      "description": "Déclinaison vendable d'un produit avec prix, coût et stock dédié.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "size": { "type": "string" },
+        "color": { "type": "string" },
+        "extraAttributes": { "type": "string" },
+        "salePriceDa": { "type": "number" },
+        "purchasePriceDa": { "type": "number" },
+        "stock": { "type": "integer" },
+        "reservedStock": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "productId", "productName", "sku", "salePriceDa", "purchasePriceDa", "stock", "reservedStock", "lowStockThreshold", "active", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Commande client avec instantané historique des montants, frais de livraison et statut.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerInstagram": { "type": "string" },
+        "wilaya": { "type": "string" },
+        "address": { "type": "string" },
+        "carrierId": { "type": "string" },
+        "carrierName": { "type": "string" },
+        "deliveryMode": { "type": "string" },
+        "trackingRef": { "type": "string" },
+        "shippingFeeDa": { "type": "number" },
+        "itemsSubtotalDa": { "type": "number" },
+        "discountDa": { "type": "number" },
+        "manualAdjustmentDa": { "type": "number" },
+        "manualAdjustmentReason": { "type": "string" },
+        "totalPayableDa": { "type": "number" },
+        "paidAmountDa": { "type": "number" },
+        "paymentStatus": { "type": "string" },
+        "status": { "type": "string" },
+        "stockState": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "itemsSummary": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "orderNumber", "customerId", "customerName", "customerPhone", "wilaya", "address", "deliveryMode", "shippingFeeDa", "itemsSubtotalDa", "discountDa", "manualAdjustmentDa", "totalPayableDa", "paidAmountDa", "paymentStatus", "status", "stockState", "itemCount", "itemsSummary", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Ligne de commande avec instantané du prix catalogue et du prix appliqué.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "productId": { "type": "string" },
+        "variantId": { "type": "string" },
+        "productName": { "type": "string" },
+        "variantSku": { "type": "string" },
+        "size": { "type": "string" },
+        "color": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "catalogPriceDa": { "type": "number" },
+        "appliedPriceDa": { "type": "number" },
+        "purchaseCostSnapshotDa": { "type": "number" },
+        "lineDiscountDa": { "type": "number" },
+        "lineTotalDa": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "orderId", "orderNumber", "productId", "variantId", "productName", "variantSku", "quantity", "catalogPriceDa", "appliedPriceDa", "purchaseCostSnapshotDa", "lineDiscountDa", "lineTotalDa", "createdAt", "updatedAt"]
+    },
+    "OrderStatusHistory": {
+      "title": "OrderStatusHistory",
+      "description": "Historique immuable des transitions de statut d'une commande.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "fromStatus": { "type": "string" },
+        "toStatus": { "type": "string" },
+        "changedByUid": { "type": "string" },
+        "changedByName": { "type": "string" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "orderId", "orderNumber", "fromStatus", "toStatus", "changedByUid", "changedByName", "createdAt"]
+    },
+    "Carrier": {
+      "title": "Carrier",
+      "description": "Transporteur partenaire.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "contactInfo": { "type": "string" },
+        "notes": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "name", "active", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "CarrierRate": {
+      "title": "CarrierRate",
+      "description": "Tarif de livraison par transporteur, wilaya et mode.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "carrierId": { "type": "string" },
+        "wilaya": { "type": "string" },
+        "deliveryMode": { "type": "string" },
+        "feeDa": { "type": "number" },
+        "effectiveDate": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "carrierId", "wilaya", "deliveryMode", "feeDa", "effectiveDate", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Fournisseur de marchandises.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "contactInfo": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "name", "active", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Achat fournisseur avec suivi du paiement partiel et entrée en stock.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "purchaseDate": { "type": "string" },
+        "itemsTotalDa": { "type": "number" },
+        "extraFeesDa": { "type": "number" },
+        "totalCostDa": { "type": "number" },
+        "paidAmountDa": { "type": "number" },
+        "remainingDueDa": { "type": "number" },
+        "validated": { "type": "boolean" },
+        "stockEntered": { "type": "boolean" },
+        "referenceDoc": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "supplierId", "supplierName", "purchaseDate", "itemsTotalDa", "extraFeesDa", "totalCostDa", "paidAmountDa", "remainingDueDa", "validated", "stockEntered", "createdBy", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "PurchaseItem": {
+      "title": "PurchaseItem",
+      "description": "Ligne d'achat fournisseur par variante.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "purchaseId": { "type": "string" },
+        "productId": { "type": "string" },
+        "variantId": { "type": "string" },
+        "productName": { "type": "string" },
+        "variantLabel": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitCostDa": { "type": "number" },
+        "lineTotalDa": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "purchaseId", "productId", "variantId", "productName", "variantLabel", "quantity", "unitCostDa", "lineTotalDa", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Journal immuable des mouvements de stock par variante.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "variantId": { "type": "string" },
+        "productId": { "type": "string" },
+        "variantLabel": { "type": "string" },
+        "quantityDelta": { "type": "integer" },
+        "movementType": { "type": "string" },
+        "reason": { "type": "string" },
+        "referenceType": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "referenceLabel": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "variantId", "productId", "variantLabel", "quantityDelta", "movementType", "reason", "referenceType", "userId", "userName", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Dépense opérationnelle (publicité, transport, emballage, etc.).",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "category": { "type": "string" },
+        "amountDa": { "type": "number" },
+        "expenseDate": { "type": "string" },
+        "description": { "type": "string" },
+        "reference": { "type": "string" },
+        "receiptRef": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "category", "amountDa", "expenseDate", "description", "userId", "userName", "createdAt", "updatedAt"]
+    },
+    "PartnerTransaction": {
+      "title": "PartnerTransaction",
+      "description": "Mouvement financier personnel d'un associé (avance, remboursement, dépense personnelle, retrait).",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "partnerKey": { "type": "string" },
+        "partnerName": { "type": "string" },
+        "txType": { "type": "string" },
+        "amountDa": { "type": "number" },
+        "txDate": { "type": "string" },
+        "reason": { "type": "string" },
+        "receiptRef": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "partnerKey", "partnerName", "txType", "amountDa", "txDate", "reason", "recordedByUid", "recordedByName", "createdAt"]
+    },
+    "ProfitDistribution": {
+      "title": "ProfitDistribution",
+      "description": "Distribution effective des bénéfices (partage 50/50 distinct des avances).",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "partnerKey": { "type": "string" },
+        "partnerName": { "type": "string" },
+        "amountDa": { "type": "number" },
+        "distDate": { "type": "string" },
+        "periodLabel": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "partnerKey", "partnerName", "amountDa", "distDate", "periodLabel", "recordedByUid", "recordedByName", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Journal immuable des actions sensibles.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "details": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "action", "entityType", "entityId", "details", "userId", "userName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil personnel d'un associé."
+    },
+    "/workspace_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/WorkspaceInvite" },
+      "description": "Codes d'invitation pour relier le second associé."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Espace collaboratif DINAMO SPORT."
+    },
+    "/workspaces/{workspaceId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Paramètres métier configurables."
+    },
+    "/workspaces/{workspaceId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Clients."
+    },
+    "/workspaces/{workspaceId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalogue produits."
+    },
+    "/workspaces/{workspaceId}/variants/{variantId}": {
+      "schema": { "$ref": "#/entities/ProductVariant" },
+      "description": "Variantes et stock."
+    },
+    "/workspaces/{workspaceId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Commandes."
+    },
+    "/workspaces/{workspaceId}/order_items/{orderItemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Lignes de commande."
+    },
+    "/workspaces/{workspaceId}/order_status_history/{historyId}": {
+      "schema": { "$ref": "#/entities/OrderStatusHistory" },
+      "description": "Historique des statuts de commande."
+    },
+    "/workspaces/{workspaceId}/carriers/{carrierId}": {
+      "schema": { "$ref": "#/entities/Carrier" },
+      "description": "Transporteurs."
+    },
+    "/workspaces/{workspaceId}/carrier_rates/{rateId}": {
+      "schema": { "$ref": "#/entities/CarrierRate" },
+      "description": "Grille tarifaire des transporteurs."
+    },
+    "/workspaces/{workspaceId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Fournisseurs."
+    },
+    "/workspaces/{workspaceId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Achats fournisseurs."
+    },
+    "/workspaces/{workspaceId}/purchase_items/{purchaseItemId}": {
+      "schema": { "$ref": "#/entities/PurchaseItem" },
+      "description": "Lignes d'achats fournisseurs."
+    },
+    "/workspaces/{workspaceId}/stock_movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Mouvements de stock."
+    },
+    "/workspaces/{workspaceId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Dépenses."
+    },
+    "/workspaces/{workspaceId}/partner_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/PartnerTransaction" },
+      "description": "Opérations des associés."
+    },
+    "/workspaces/{workspaceId}/profit_distributions/{distId}": {
+      "schema": { "$ref": "#/entities/ProfitDistribution" },
+      "description": "Distributions des bénéfices 50/50."
+    },
+    "/workspaces/{workspaceId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Journal d'audit."
+    }
+  }
+}

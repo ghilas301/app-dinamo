@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold geometric D emblem centered in safe zone -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:fillType="evenOdd"
+        android:pathData="M33,28 L55,28 C70,28 79,38 79,54 C79,70 70,80 55,80 L33,80 Z M44,39 L44,69 L54,69 C62,69 67,63 67,54 C67,45 62,39 54,39 Z" />
+    <!-- Dynamic athletic bolt accent -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M56,40 L47,55 L54,55 L50,68 L62,52 L55,52 Z" />
+</vector>

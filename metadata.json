@@ -1,0 +1,6 @@
+{
+  "name": "DINAMO SPORT",
+  "description": "Application de gestion e-commerce DINAMO SPORT (commandes, clients, catalogue, stocks, transporteurs, fournisseurs, finances et associés).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

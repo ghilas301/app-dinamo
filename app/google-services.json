@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "213190011262",
+    "project_id": "gen-lang-client-0808884901",
+    "storage_bucket": "gen-lang-client-0808884901.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:213190011262:android:7787858318a8e25ed6ab2f",
+        "android_client_info": {
+          "package_name": "com.aistudio.dinamosport.dmspkx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "213190011262-4jpnbcfqlvrhhbu35f7le4leqf6joafa.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.dinamosport.dmspkx",
+            "certificate_hash": "d4b6d9bf03a3cdeff98fa714a07cb2cc0c80da56"
+          }
+        },
+        {
+          "client_id": "213190011262-jg7r1l4p3jd3i2m7ht6a61l67qlqksqk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.dinamosport.dmspkx",
+            "certificate_hash": "f4693354ef34033b565aec948ce2f3a3c9bf1854"
+          }
+        },
+        {
+          "client_id": "213190011262-0e69bpkjck1pakcpbabq0qaeg5d5uaod.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAa7vLwqus9nAQiCCnfJnLFMYUzQfHkLZ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "213190011262-0e69bpkjck1pakcpbabq0qaeg5d5uaod.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
